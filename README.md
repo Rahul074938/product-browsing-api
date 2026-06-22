@@ -215,10 +215,3 @@ I used cursor-based pagination because the task requires fast pagination and cor
 * Add rate limiting
 * Improve UI design further
 * Add performance testing using EXPLAIN ANALYZE
-
-## AI Usage
-
-I used AI to understand pagination edge cases, generate initial boilerplate, improve UI design, and prepare documentation.
-
-I reviewed and understood the code myself, especially the cursor pagination logic, database indexes, and seed script.
-
