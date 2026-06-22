@@ -1,0 +1,25 @@
+{
+  "name": "product-browsing-api",
+  "version": "1.0.0",
+  "description": "High-performance product browsing API with cursor-based pagination",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.js",
+    "start": "node src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "engines": {
+    "node": "20.x"
+  },
+  "author": "Rahul",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.18.3",
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
