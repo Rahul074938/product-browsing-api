@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Browsing API</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="logo">ProductFlow</div>
+      <div class="nav-badge">Cursor Pagination API</div>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">High Performance Backend System</p>
+      <h1>Browse 200,000 Products Smoothly</h1>
+      <p class="subtitle">
+        A fast product browsing system using Node.js, Express, PostgreSQL, indexes,
+        category filtering, and cursor-based pagination.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="primary-btn">Browse Products</a>
+        <a href="/api" class="secondary-btn" target="_blank">View API Info</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Products</span>
+        <h2 id="totalProducts">Loading...</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>Categories</span>
+        <h2 id="totalCategories">Loading...</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>Min Price</span>
+        <h2 id="minPrice">Loading...</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>Max Price</span>
+        <h2 id="maxPrice">Loading...</h2>
+      </div>
+    </section>
+
+    <section class="panel" id="products">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow dark">Live Product Browser</p>
+          <h2>Products</h2>
+        </div>
+
+        <div class="status-pill" id="statusPill">Ready</div>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-category="">All</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+        <button class="filter-btn" data-category="fashion">Fashion</button>
+        <button class="filter-btn" data-category="books">Books</button>
+        <button class="filter-btn" data-category="home">Home</button>
+        <button class="filter-btn" data-category="sports">Sports</button>
+        <button class="filter-btn" data-category="beauty">Beauty</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody id="productTable">
+            <tr>
+              <td colspan="5" class="empty">Loading products...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <button id="prevBtn" class="page-btn">Previous</button>
+        <span id="pageInfo">Page 1</span>
+        <button id="nextBtn" class="page-btn">Next</button>
+      </div>
+    </section>
+
+    </main>
+  <script src="app.js"></script>
+</body>
+</html>

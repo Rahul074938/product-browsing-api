@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
 require("dotenv").config();
 
 const pool = require("./db");
@@ -8,6 +9,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "../public")));
 
 const PORT = process.env.PORT || 5000;
 
@@ -23,7 +25,7 @@ function decodeCursor(cursor) {
   }
 }
 
-app.get("/", (req, res) => {
+app.get("/api", (req, res) => {
   res.json({
     message: "Product Browsing API is running",
     endpoints: {
@@ -40,6 +42,40 @@ app.get("/health", async (req, res) => {
     res.json({ status: "ok", database: "connected" });
   } catch (error) {
     res.status(500).json({ status: "error", database: "not connected" });
+  }
+});
+
+app.get("/categories", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT category, COUNT(*) AS count
+      FROM products
+      GROUP BY category
+      ORDER BY category ASC
+    `);
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error("Error fetching categories:", error);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+app.get("/stats", async (req, res) => {
+  try {
+    const result = await pool.query(`
+      SELECT
+        COUNT(*) AS total_products,
+        COUNT(DISTINCT category) AS total_categories,
+        MIN(price) AS min_price,
+        MAX(price) AS max_price
+      FROM products
+    `);
+
+    res.json(result.rows[0]);
+  } catch (error) {
+    console.error("Error fetching stats:", error);
+    res.status(500).json({ message: "Internal server error" });
   }
 });
 
